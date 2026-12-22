@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bài Tập Rèn Luyện Python</title>
+<meta name="claude:search" content="Trang luyện lập trình Python cơ bản theo chủ đề như print, input, biến, phép toán. Người học chọn chủ đề ở cột bên, làm bài từ dễ đến khó và được chấm tự động.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef2fb;--card:#fff;--ink:#263043;--soft:#f0f4fa;--ok:#14804a;--bad:#c92a2a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111622;--card:#1b2232;--ink:#e4e9f5;--soft:#252e43;--ok:#69db95;--bad:#ff8787}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111622;--card:#1b2232;--ink:#e4e9f5;--soft:#252e43;--ok:#69db95;--bad:#ff8787}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,sans-serif}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}
+nav,article{background:var(--card);border-radius:16px;padding:12px}article{padding:20px}
+button{font:inherit;color:var(--ink);background:var(--soft);border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+nav button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;padding:10px 12px}
+nav button[aria-current=true]{background:linear-gradient(90deg,#1d4ed8,#0f766e);color:#fff;font-weight:600}
+nav button:disabled{opacity:.5}
+#qs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}#qs button{min-width:42px;padding:4px}
+#qs .done{background:var(--ok);color:var(--card)}#qs [aria-current=true]{outline:3px solid #1d4ed8}
+pre,textarea{font:14px/1.5 "JetBrains Mono",monospace;background:var(--soft);color:var(--ink);border:0;border-radius:10px;padding:12px;width:100%;overflow:auto;margin:4px 0 12px}
+textarea{min-height:200px}h1{font-size:1.4rem;margin:0 0 12px}
+.de{border:2px solid #3b6fe0;border-radius:14px;overflow:hidden;margin:0 0 20px}
+.de-top{display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(90deg,#1d4ed8,#0f766e);color:#fff;padding:8px 16px}
+.de h2{font-size:1.05rem;margin:0}#lv{background:#fff;color:#1d3a8a;border-radius:99px;padding:0 12px;font-size:.85rem;font-weight:600}
+#d{font-size:1.2rem;font-weight:600;line-height:1.6;margin:16px}
+.mau{display:flex;flex-wrap:wrap;gap:12px;margin:0 16px}.mau>div{flex:1 1 220px;min-width:0}
+.mau h3{font-size:.9rem;margin:0}.mau pre{border-left:4px solid #0f766e;font-size:15px;max-height:260px}
+#ib pre{border-left-color:#1d4ed8}.de small{display:block;margin:0 16px 12px;opacity:.75}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+</style></head><body>
+<main><nav id="nav"></nav><article>
+<h1 id="h"></h1><div id="qs"></div><section class="de" aria-label="Đề bài">
+<div class="de-top"><h2>📝 Đề bài</h2><span id="lv"></span></div>
+<p id="d"></p>
+<div class="mau"><div id="ib"><h3>⌨️ Dữ liệu vào mẫu</h3><pre id="si"></pre></div><div><h3>🖥️ Kết quả mẫu</h3><pre id="so"></pre></div></div>
+<small>Chương trình cần in ra đúng như kết quả mẫu. Không in thêm lời nhắc trong input().</small>
+</section>
+<label for="code">Bài làm (Python)</label><textarea id="code" spellcheck="false"></textarea>
+<button id="try">Chạy thử</button> <button id="grade">Chấm bài</button> <button id="next">Bài tiếp theo</button>
+<div aria-live="polite"><p id="msg"></p><pre id="res" hidden></pre></div>
+</article></main>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+<script>
+const A=s=>s.split(/\s+/).map(Number),L=s=>s.split("\n"),sum=a=>a.reduce((x,y)=>x+y,0),up=(n,f)=>Array.from({length:n},(_,i)=>f(i+1)),J=(n,f,c="\n")=>up(n,f).join(c);
+const names=["In ra màn hình (print)","Nhập dữ liệu (input)","Biến và kiểu dữ liệu","Các phép toán","Câu lệnh if – elif – else","Vòng lặp for","Danh sách (list)","Chuỗi ký tự (str)","Hàm (def)"];
+const T=[
+// print: [đề, kết quả]
+[["In ra dòng chữ Hello, World!","Hello, World!"],["In câu: Xin chào Việt Nam","Xin chào Việt Nam"],["In số 2026","2026"],["In kết quả phép tính 25 + 17","42"],["In hai dòng: Tin học và Trẻ","Tin học\nTrẻ"],["In ba số 1 2 3 trên một dòng","1 2 3"],["In câu có dấu ngoặc kép như mẫu","Em học \"Python\""],["In câu có dấu nháy đơn như mẫu","It's Python"],["In 20 dấu * (dùng phép nhân chuỗi)","*".repeat(20)],["In ba số 1, 2, 3 cách nhau dấu gạch ngang (dùng sep)","1-2-3"],["In ngày tháng như mẫu (dùng sep)","22/12/2026"],["In dòng phép tính như mẫu, để máy tự tính","12 * 12 = 144"],["In hình vuông 4×4 bằng dấu *",J(4,()=>"****")],["In tam giác 5 dòng",J(5,i=>"*".repeat(i))],["In tam giác ngược 5 dòng",J(5,i=>"*".repeat(6-i))],["In tam giác số như mẫu",J(5,i=>J(i,j=>j,""))],["In tam giác cân 4 dòng",J(4,i=>" ".repeat(4-i)+"*".repeat(2*i-1))],["In hình chữ nhật rỗng","******\n*    *\n*    *\n******"],["In hình thoi",[1,2,3,2,1].map(i=>" ".repeat(3-i)+"*".repeat(2*i-1)).join("\n")],["In bảng nhân 7 từ 1 đến 10",J(10,i=>`7 x ${i} = ${7*i}`)]],
+// input: [đề, test, hàm đáp án]
+[["Nhập tên, in: Xin chào <tên>","An|Bình",s=>"Xin chào "+s],["Nhập một dòng, in lại dòng đó","Python|abc 123",s=>s],["Nhập một số nguyên, in số đó","5|-9",s=>s],["Nhập n, in n + 1","5|99|-1",s=>+s+1],["Nhập n, in gấp đôi n","4|0|-7",s=>2*s],["Nhập hai số trên hai dòng, in tổng","3\n4|10\n-2",s=>sum(A(s))],["Nhập hai số trên một dòng, in tổng","3 4|10 -2",s=>sum(A(s))],["Nhập hai số trên một dòng, in tích","3 4|7 0",s=>A(s)[0]*A(s)[1]],["Nhập tên và tuổi (hai dòng), in: <tên> năm nay <tuổi> tuổi","Lan\n12|Nam\n15",s=>L(s)[0]+" năm nay "+L(s)[1]+" tuổi"],["Nhập tuổi, in năm sinh (năm nay là 2026)","12|30",s=>2026-s],["Nhập ba số trên một dòng, in tổng","1 2 3|5 5 5",s=>sum(A(s))],["Nhập hai từ trên hai dòng, in chúng trên một dòng","tin\nhoc|a\nb",s=>L(s).join(" ")],["Nhập hai từ trên hai dòng, in theo thứ tự ngược","tin\nhoc|a\nb",s=>L(s).reverse().join(" ")],["Nhập xâu s và số n, in s lặp n lần liền nhau","ab\n3|*\n5",s=>L(s)[0].repeat(L(s)[1])],["Nhập a, b trên một dòng, in b rồi a","1 2|9 4",s=>A(s).reverse().join(" ")],["Nhập cạnh hình vuông, in chu vi và diện tích","5|12",s=>4*s+" "+s*s],["Nhập n, in ba số liên tiếp bắt đầu từ n","7|-1",s=>J(3,i=>+s+i-1," ")],["Nhập ngày, tháng, năm trên một dòng, in dạng ngày/tháng/năm","22 12 2026|1 6 2027",s=>s.split(" ").join("/")],["Dòng 1 là n, dòng 2 là n số. In tổng","3\n1 2 3|4\n5 5 5 5",s=>sum(A(L(s)[1]))],["Nhập một dãy số trên một dòng, in số lượng và tổng","4 8 1|10 20",s=>A(s).length+" "+sum(A(s))]],
+// biến và kiểu
+[["Gán x = 10 rồi in x","",()=>10],["Gán a = 5, b = 8, in tổng","",()=>13],["Đổi giá trị: a = 3, b = 9. Hoán đổi rồi in a b","",()=>"9 3"],["Gán x = 7, tăng x thêm 3 rồi in","",()=>10],["In kiểu của số 5 bằng type()","",()=>"<class 'int'>"],["In kiểu của 3.5","",()=>"<class 'float'>"],["In kiểu của xâu \"abc\"","",()=>"<class 'str'>"],["In kiểu của True","",()=>"<class 'bool'>"],["Nhập số nguyên n, in n bình phương","6|-4",s=>s*s],["Nhập hai số, ghép chúng như xâu","12\n34|0\n7",s=>L(s).join("")],["Nhập số thực, in phần nguyên (int)","3.7|-2.5|9.0",s=>Math.trunc(s)],["Nhập số thực x, in x với 2 chữ số thập phân","3.14159|2|0.5",s=>(+s).toFixed(2)],["Nhập số n, in số chữ số của n (đổi sang str)","12345|7",s=>s.length],["Nhập số có hai chữ số, in tổng hai chữ số","47|90",s=>sum([...s].map(Number))],["Nhập n, in True nếu n > 0, ngược lại False","5|-2|0",s=>+s>0?"True":"False"],["Nhập một ký tự, in mã ord của nó","A|a|0",s=>s.charCodeAt(0)],["Nhập mã ASCII, in ký tự tương ứng","65|122",s=>String.fromCharCode(s)],["Nhập số có ba chữ số, in đảo ngược (giữ số 0)","123|500",s=>[...s].reverse().join("")],["Nhập bán kính r, in diện tích (π = 3.14), 2 chữ số thập phân","1|10|3",s=>(3.14*s*s).toFixed(2)],["Nhập điểm Toán, Văn, Anh trên một dòng, in trung bình với 2 chữ số thập phân","8 7 9|10 6 6",s=>(sum(A(s))/3).toFixed(2)]],
+// phép toán
+[["Nhập a b, in a - b","9 4|2 8",s=>A(s)[0]-A(s)[1]],["Nhập a b, in thương nguyên a // b","17 5|8 2",s=>Math.floor(A(s)[0]/A(s)[1])],["Nhập a b, in số dư a % b","17 5|8 2",s=>A(s)[0]%A(s)[1]],["Nhập a b, in a / b với 2 chữ số thập phân","7 2|10 3",s=>(A(s)[0]/A(s)[1]).toFixed(2)],["Nhập a b (nhỏ), in a ** b","2 10|5 0",s=>A(s)[0]**A(s)[1]],["Nhập n, in chữ số cuối của n","1234|70",s=>s%10],["Nhập n, bỏ chữ số cuối rồi in","1234|70",s=>Math.floor(s/10)],["Nhập dài, rộng, in chu vi và diện tích","5 3|10 2",s=>{const[a,b]=A(s);return 2*(a+b)+" "+a*b}],["Nhập số phút, in giờ và phút","135|59|600",s=>Math.floor(s/60)+" "+s%60],["Nhập số giây, in giờ phút giây","3725|86399",s=>[Math.floor(s/3600),Math.floor(s%3600/60),s%60].join(" ")],["Nhập số ngày, in số tuần và số ngày dư","10|365",s=>Math.floor(s/7)+" "+s%7],["Nhập n có ba chữ số, in tổng các chữ số","123|909",s=>sum([...s].map(Number))],["Nhập n, in 1 + 2 + … + n bằng công thức","5|1000",s=>s*(+s+1)/2],["Nhập n, in True nếu n chẵn","4|7",s=>s%2?"False":"True"],["Nhập n, in True nếu n chia hết cho cả 3 và 5","30|9|10",s=>s%15?"False":"True"],["n viên kẹo chia đều cho k bạn. Nhập n k, in mỗi bạn được bao nhiêu và còn dư","17 5|20 4",s=>{const[n,k]=A(s);return Math.floor(n/k)+" "+n%k}],["Mỗi thuyền chở k người. Nhập n k, in số thuyền ít nhất","17 5|20 4|1 3",s=>Math.ceil(A(s)[0]/A(s)[1])],["Nhập giá và phần trăm giảm (kết quả nguyên), in giá sau giảm","200 10|500 20",s=>{const[g,p]=A(s);return g*(100-p)/100}],["Đổi độ C sang độ F, in 1 chữ số thập phân","0|37|100",s=>(s*9/5+32).toFixed(1)],["Nhập số tiền (nghìn đồng), in số tờ 50, 20, 10 (ưu tiên tờ lớn; tiền chia hết cho 10)","180|70|10",s=>{const a=Math.floor(s/50),r=s%50;return[a,Math.floor(r/20),r%20/10].join(" ")}]]];
+
+const Y=b=>b?"YES":"NO",M=s=>Math.max(...A(s)),m=s=>Math.min(...A(s)),srt=a=>a.sort((x,y)=>x-y),S_=a=>a.join(" "),rng=n=>up(+n,i=>i),P=n=>n>1&&up(n-2,i=>i+1).every(i=>n%i),g=(a,b)=>b?g(b,a%b):a,R=s=>[...s].reverse().join(""),W=s=>s.trim().split(/\s+/),H=s=>{const l=L(s);return[+l[0],A(l[1])]},fib=n=>{let a=0,b=1;rng(n).forEach(()=>[a,b]=[b,a+b]);return a};
+T.push(
+// if
+[["Nhập n, nếu n > 0 in DUONG, ngược lại in KHONG","5|-2|0",s=>s>0?"DUONG":"KHONG"],["Nhập n, in CHAN hoặc LE","4|7",s=>s%2?"LE":"CHAN"],["Nhập tuổi, từ 18 trở lên in YES, ngược lại NO","18|12|30",s=>Y(s>=18)],["Nhập n, in DUONG, AM hoặc KHONG","3|-3|0",s=>s>0?"DUONG":s<0?"AM":"KHONG"],["Nhập hai số trên một dòng, in số lớn hơn","3 8|9 2|4 4",M],["Nhập n, in giá trị tuyệt đối (không dùng abs)","-5|7|0",s=>Math.abs(s)],["Nhập n, in YES nếu chia hết cho cả 3 và 5","15|9|30",s=>Y(s%15==0)],["Nhập ba số trên một dòng, in số lớn nhất","1 9 3|7 7 2|-1 -5 -2",M],["Nhập điểm: từ 8 in Gioi, từ 6.5 in Kha, từ 5 in TB, còn lại Yeu","9|7|5|3",s=>s>=8?"Gioi":s>=6.5?"Kha":s>=5?"TB":"Yeu"],["Nhập tháng 1–12, in mùa: Xuan (1–3), Ha (4–6), Thu (7–9), Dong (10–12)","2|5|9|12",s=>["Xuan","Ha","Thu","Dong"][(s-1)/3|0]],["Nhập thứ 2–8 (8 là chủ nhật), in HOC nếu thứ 2–6, ngược lại NGHI","2|6|7|8",s=>s<=6?"HOC":"NGHI"],["Nhập năm, in YES nếu nhuận","2024|1900|2000",s=>Y(s%400==0||s%4==0&&s%100!=0)],["Nhập tháng, in số ngày (năm không nhuận)","1|2|4|8",s=>new Date(2027,s,0).getDate()],["Nhập ba cạnh, in YES nếu tạo được tam giác","3 4 5|1 2 3|2 2 2",s=>{const a=srt(A(s));return Y(a[0]+a[1]>a[2])}],["Ba cạnh hợp lệ: in DEU, CAN hoặc THUONG","3 3 3|2 2 3|3 4 5",s=>["DEU","CAN","THUONG"][new Set(A(s)).size-1]],["Nhập ba cạnh, in YES nếu là tam giác vuông","3 4 5|5 12 13|2 3 4|5 3 4",s=>{const[a,b,c]=srt(A(s));return Y(a*a+b*b==c*c)}],["Nhập ba số, in theo thứ tự tăng","3 1 2|5 5 1",s=>S_(srt(A(s)))],["Tiền điện: 50 số đầu giá 2000, các số sau giá 3000. Nhập số điện, in tiền","30|50|80",s=>s<=50?2000*s:100000+3000*(s-50)],["Nhập a b (a khác 0), giải ax + b = 0, in x với 2 chữ số thập phân","2 -4|4 1|5 10",s=>{const[a,b]=A(s);return(-b/a).toFixed(2)}],["Nhập giờ phút, in giờ phút sau đó 1 phút (đồng hồ 24 giờ)","10 5|10 59|23 59",s=>{const[h,p]=A(s),x=(h*60+p+1)%1440;return(x/60|0)+" "+x%60}]],
+// for
+[["Nhập n, in các số 1..n, mỗi số một dòng","3|6",s=>J(+s,i=>i)],["Nhập n, in các số 1..n trên một dòng","5|1",s=>S_(rng(s))],["In các số từ n về 1 trên một dòng","5|3",s=>S_(rng(s).reverse())],["In các số chẵn từ 2 đến n (n ≥ 2)","10|7",s=>S_(rng(s).filter(i=>i%2==0))],["Tính tổng 1..n","5|100",s=>sum(rng(s))],["Tính tổng các số lẻ từ 1 đến n","5|10",s=>sum(rng(s).filter(i=>i%2))],["Tính n! (n ≤ 12)","5|0|10",s=>rng(s).reduce((a,b)=>a*b,1)],["In bảng cửu chương n, dạng: n x i = k","3|8",s=>J(10,i=>`${s} x ${i} = ${s*i}`)],["Đếm số chia hết cho 3 từ 1 đến n","10|2|100",s=>s/3|0],["In các ước của n","12|7",s=>S_(rng(s).filter(i=>s%i==0))],["Nhập n, in YES nếu n là số nguyên tố","7|1|9|97",s=>Y(P(+s))],["Nhập a b, in a^b không dùng **","2 5|7 0",s=>A(s)[0]**A(s)[1]],["In số Fibonacci thứ n (F1 = F2 = 1)","1|6|20",s=>fib(s)],["In n số Fibonacci đầu tiên","5|10",s=>S_(rng(s).map(fib))],["In tam giác n dòng bằng dấu *","3|5",s=>J(+s,i=>"*".repeat(i))],["In tam giác cân n dòng","3|5",s=>J(+s,i=>" ".repeat(s-i)+"*".repeat(2*i-1))],["In tam giác Floyd n dòng (các số tăng liên tiếp)","3|4",s=>J(+s,i=>J(i,j=>i*(i-1)/2+j," "))],["Đếm số nguyên tố không quá n","10|1|100",s=>rng(s).filter(P).length],["Tính S = 1 + 1/2 + … + 1/n, in 3 chữ số thập phân","1|2|10",s=>sum(rng(s).map(i=>1/i)).toFixed(3)],["In các số hoàn hảo không quá n (n ≥ 6, n ≤ 500)","10|30|500",s=>S_(rng(s).filter(x=>sum(rng(x-1).filter(i=>x%i==0))==x))]],
+// list
+[["Nhập dãy số trên một dòng, in phần tử đầu","4 5 6|9",s=>A(s)[0]],["In phần tử cuối của dãy","4 5 6|9",s=>A(s).at(-1)],["In số phần tử của dãy","4 5 6|9",s=>A(s).length],["In tổng dãy","1 2 3|-4 4 5",s=>sum(A(s))],["In lớn nhất và nhỏ nhất","3 9 1|5",s=>M(s)+" "+m(s)],["In dãy đảo ngược","1 2 3|7 8",s=>S_(A(s).reverse())],["In các số chẵn theo thứ tự (dãy có ít nhất một số chẵn)","1 2 3 4|8 5 6",s=>S_(A(s).filter(x=>x%2==0))],["In bình phương từng phần tử","1 2 3|-4",s=>S_(A(s).map(x=>x*x))],["Dòng 1: x. Dòng 2: dãy. Đếm số lần x xuất hiện","2\n1 2 2 3|5\n1 2",s=>{const[x,a]=H(s);return a.filter(v=>v==x).length}],["In dãy tăng dần","3 1 2|10 9 100",s=>S_(srt(A(s)))],["In dãy giảm dần","3 1 2|10 9 100",s=>S_(srt(A(s)).reverse())],["Dòng 1: x. Dòng 2: dãy. In vị trí đầu của x (từ 0), không có in -1","2\n1 2 2|5\n1 2",s=>{const[x,a]=H(s);return a.indexOf(x)}],["In trung bình cộng, 2 chữ số thập phân","1 2 4|5 5",s=>(sum(A(s))/A(s).length).toFixed(2)],["Loại trùng, giữ thứ tự xuất hiện đầu","1 2 1 3 2|5 5",s=>S_([...new Set(A(s))])],["In số lớn thứ hai (khác số lớn nhất, luôn tồn tại)","5 1 5 3|2 9",s=>srt([...new Set(A(s))]).at(-2)],["Hai dòng là hai dãy đã sắp tăng. Gộp thành một dãy tăng","1 3 5\n2 4|7\n1 9",s=>S_(srt(A(s)))],["Dòng 1: k. Dòng 2: dãy. Xoay phải dãy k vị trí","1\n1 2 3|5\n1 2 3",s=>{const[k,a]=H(s),c=a.length-k%a.length;return S_([...a.slice(c),...a.slice(0,c)])}],["In các phần tử chung của hai dãy, tăng dần, không lặp (luôn có)","1 2 3 4\n4 2 9|5 5 1\n5",s=>{const[a,b]=L(s).map(A);return S_(srt([...new Set(a.filter(x=>b.includes(x)))]))}],["In độ dài đoạn liên tiếp tăng dài nhất","1 2 3 1 2|5 4 3",s=>{let c=0,r=0;A(s).forEach((x,i,a)=>{c=i&&x>a[i-1]?c+1:1;r=Math.max(r,c)});return r}],["In tổng lớn nhất của đoạn con liên tiếp","-2 1 -3 4 -1 2|-3 -1",s=>{let c=0,r=-1e9;for(const x of A(s)){c=Math.max(x,c+x);r=Math.max(r,c)}return r}]],
+// str
+[["Nhập xâu, in độ dài","python|a b",s=>s.length],["In ký tự đầu và cuối, cách nhau dấu cách","python|ab",s=>s[0]+" "+s.at(-1)],["Chuyển xâu thành chữ hoa","tin hoc|Ab1",s=>s.toUpperCase()],["Chuyển xâu thành chữ thường","TIN Hoc|Ab1",s=>s.toLowerCase()],["In xâu đảo ngược","python|abc",R],["In 3 ký tự đầu","python|abc",s=>s.slice(0,3)],["Đếm số chữ a","banana|xyz",s=>s.split("a").length-1],["Thay mọi dấu cách bằng dấu _","em hoc tin|a b",s=>s.replaceAll(" ","_")],["Đếm số từ","em hoc tin|mot",s=>W(s).length],["Đếm chữ số trong xâu","a1b23|abc",s=>s.replace(/\D/g,"").length],["Đếm nguyên âm (a, e, i, o, u) trong xâu chữ thường","education|sky",s=>s.replace(/[^aeiou]/g,"").length],["In YES nếu xâu đối xứng","level|abc|abba",s=>Y(s==R(s))],["Viết hoa chữ đầu mỗi từ","nguyen van an|le binh",s=>S_(W(s).map(w=>w[0].toUpperCase()+w.slice(1)))],["In từ dài nhất đầu tiên","toi yeu lap trinh|a bb cc",s=>W(s).reduce((a,b)=>b.length>a.length?b:a)],["In các từ theo thứ tự ngược","em hoc tin|a b",s=>S_(W(s).reverse())],["Xoá ký tự lặp, giữ lần đầu","banana|aaaa",s=>[...new Set(s)].join("")],["Đổi hoa thành thường và thường thành hoa","PyThon|aB1",s=>[...s].map(c=>c==c.toUpperCase()?c.toLowerCase():c.toUpperCase()).join("")],["Mã Caesar: dịch chữ thường đi 3 vị trí (z thành c)","abc|xyz",s=>s.replace(/[a-z]/g,c=>String.fromCharCode((c.charCodeAt()-94)%26+97))],["Nén xâu: aaabcc thành a3b1c2","aaabcc|zzz",s=>s.match(/(.)\1*/g).map(x=>x[0]+x.length).join("")],["In ký tự xuất hiện nhiều nhất (bằng nhau thì lấy ký tự gặp trước)","banana|abab",s=>[...s].reduce((a,c)=>s.split(c).length>s.split(a).length?c:a)]],
+// def
+[["Viết hàm chao(ten). Nhập tên, in: Xin chao <tên>","An|Binh",s=>"Xin chao "+s],["Viết hàm binh_phuong(n). Nhập n, in kết quả","4|-3",s=>s*s],["Viết hàm tong(a, b). Nhập hai số trên một dòng, in tổng","2 3|-1 1",s=>sum(A(s))],["Viết hàm la_chan(n). In YES hoặc NO","4|7",s=>Y(s%2==0)],["Viết hàm lon_nhat(a, b, c)","1 5 3|9 2 2",M],["Viết hàm lap_phuong(n)","3|-2",s=>s**3],["Viết hàm dien_tich(d, r)","5 3|10 10",s=>A(s)[0]*A(s)[1]],["Viết hàm tong_den(n) tính 1 + … + n","5|100",s=>sum(rng(s))],["Viết hàm giai_thua(n)","5|0|10",s=>rng(s).reduce((a,b)=>a*b,1)],["Viết hàm tong_chu_so(n)","1234|9",s=>sum([...s].map(Number))],["Viết hàm dao_so(n), kết quả bỏ số 0 ở đầu","1230|45",s=>+R(s)],["Viết hàm nguyen_to(n). In YES/NO","2|1|15|29",s=>Y(P(+s))],["Viết hàm ucln(a, b)","12 18|7 5",s=>g(...A(s))],["Viết hàm bcnn(a, b) dùng lại hàm ucln","12 18|7 5",s=>{const[a,b]=A(s);return a*b/g(a,b)}],["Viết hàm đệ quy fib(n), F1 = F2 = 1","1|7|15",s=>fib(s)],["Viết hàm đệ quy luy_thua(a, b)","2 10|5 0",s=>A(s)[0]**A(s)[1]],["Viết hàm đệ quy nhi_phan(n), in dạng nhị phân","10|0|255",s=>(+s).toString(2)],["Viết hàm dem_nguyen_to(a) với a là một dãy số","2 3 4 5|1 8 9",s=>A(s).filter(P).length],["Viết hàm nguyen_to_tiep(n): số nguyên tố nhỏ nhất lớn hơn n","10|1|89",s=>{let n=+s+1;while(!P(n))n++;return n}],["Tháp Hà Nội: viết hàm đệ quy chuyển n đĩa từ cột A sang C (trung gian B), mỗi bước in dạng A C","1|2|3",s=>{const r=[],h=(n,a,b,c)=>{if(n){h(n-1,a,c,b);r.push(a+" "+c);h(n-1,b,a,c)}};h(+s,"A","B","C");return r.join("\n")}]]);
+const $=id=>document.getElementById(id);let t=0,q=0,S={done:{},code:{}};
+try{S=JSON.parse(localStorage.getItem("py-nd"))||S}catch(e){}
+const save=()=>{try{localStorage.setItem("py-nd",JSON.stringify(S))}catch(e){}};
+const key=()=>t+"-"+q;
+function item(){const p=T[t][q];if(!t)return{d:p[0],tests:[""],f:()=>p[1]};return{d:p[0],tests:p[1].split("|"),f:p[2]}}
+function draw(){
+ $("nav").innerHTML=names.map((n,i)=>`<button data-i="${i}" aria-current="${i==t}" ${T[i]?"":"disabled"}><span>${i+1}. ${n}</span><span>${T[i]?up(20,j=>j-1).filter(j=>S.done[i+"-"+j]).length+"/20":"sắp có"}</span></button>`).join("");
+ $("qs").innerHTML=up(20,i=>`<button data-i="${i-1}" class="${S.done[t+"-"+(i-1)]?"done":""}" aria-current="${i-1==q}">${i}</button>`).join("");
+}
+function show(){
+ const p=item();$("h").textContent=names[t]+": bài "+(q+1);$("d").textContent=p.d;$("lv").textContent=q<7?"⭐ Cơ bản":q<14?"⭐⭐ Trung bình":"⭐⭐⭐ Nâng cao";
+ $("ib").hidden=!p.tests[0];$("si").textContent=p.tests[0];$("so").textContent=p.f(p.tests[0]);
+ $("code").value=S.code[key()]||"";$("msg").textContent="";$("res").hidden=true;draw();
+}
+async function run(code,input){
+ let out="";const lines=input.split("\n");
+ Sk.configure({__future__:Sk.python3,output:s=>out+=s,inputfunTakesPrompt:true,inputfun:()=>lines.shift()||"",
+  read:f=>{if(!Sk.builtinFiles.files[f])throw "Không có thư viện "+f;return Sk.builtinFiles.files[f]}});
+ Sk.execLimit=3000;
+ await Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody("<stdin>",false,code,true));
+ return out;
+}
+const norm=s=>String(s).split("\n").map(x=>x.trimEnd()).join("\n").replace(/\n+$/,"");
+async function judge(all){
+ if(!window.Sk){$("msg").textContent="Chưa tải được trình chạy Python. Hãy kiểm tra mạng rồi tải lại trang.";return}
+ const k=key(),p=item(),code=$("code").value,set=all?p.tests:p.tests.slice(0,1),rows=[];let pass=0;
+ $("try").disabled=$("grade").disabled=true;
+ for(const[i,x]of set.entries()){
+  try{const o=norm(await run(code,x)),ok=o==norm(p.f(x));pass+=ok;rows.push(`Test ${i+1}: ${ok?"đúng":"sai"}`+(all?"":"\nKết quả của em:\n"+o))}
+  catch(e){rows.push(`Test ${i+1}: lỗi\n${e}`)}
+ }
+ $("try").disabled=$("grade").disabled=false;
+ if(k!=key())return;
+ $("res").hidden=false;$("res").textContent=rows.join("\n");
+ $("msg").textContent=all?`Điểm: ${Math.round(pass/set.length*100)/10}`:"";
+ if(all&&pass==set.length){S.done[k]=1;save();draw()}
+}
+$("nav").onclick=e=>{const b=e.target.closest("button");if(b){t=+b.dataset.i;q=0;show()}};
+$("qs").onclick=e=>{const b=e.target.closest("button");if(b){q=+b.dataset.i;show()}};
+$("code").oninput=e=>{S.code[key()]=e.target.value;save()};
+$("code").onkeydown=e=>{if(e.key=="Tab"&&!e.shiftKey){e.preventDefault();e.target.setRangeText("    ",e.target.selectionStart,e.target.selectionEnd,"end");e.target.oninput(e)}};
+$("try").onclick=()=>judge(false);$("grade").onclick=()=>judge(true);
+$("next").onclick=()=>{q=(q+1)%20;show()};
+show();
+</script></body></html>
